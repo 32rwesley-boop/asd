@@ -1,0 +1,16 @@
+import os
+
+# Replace with the actual path to your blocked .exe or file
+file_path = r"C:\Path\To\Your\App.exe"
+
+def unblock_file(path):
+    try:
+        # Removes the 'Zone.Identifier' alternate data stream
+        os.remove(path + ":Zone.Identifier")
+        print(f"Successfully unblocked: {path}")
+    except FileNotFoundError:
+        print("File was not blocked or path is incorrect.")
+    except Exception as e:
+        print(f"Error: {e}")
+
+unblock_file(file_path)
